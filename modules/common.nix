@@ -4,14 +4,13 @@
 {
   imports = [
     ./desktop-gnome.nix
+    ./boot-minegrub.nix
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
 
-  # Boot
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  # Boot (bootloader is in boot-minegrub.nix)
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Networking

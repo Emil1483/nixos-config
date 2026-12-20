@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "minegrub-theme": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797367528,
+        "narHash": "sha256-mNuCX5iTMgPC+ZmfrxTS9oAd1zmVdB/aWI/te6BXRi4=",
+        "owner": "Lxtharia",
+        "repo": "minegrub-theme",
+        "rev": "ae26db925f6d3b053f462c782ac3a1df77a59a25",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Lxtharia",
+        "repo": "minegrub-theme",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797719385,
@@ -18,6 +38,7 @@
     },
     "root": {
       "inputs": {
+        "minegrub-theme": "minegrub-theme",
         "nixpkgs": "nixpkgs"
       }
     }
