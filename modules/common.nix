@@ -3,7 +3,7 @@
 
 {
   imports = [
-    ./desktop-gnome.nix
+    ./desktop-hyprland.nix
     ./boot-minegrub.nix
   ];
 
