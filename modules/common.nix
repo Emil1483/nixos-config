@@ -57,5 +57,6 @@
     vscode
     terminator
     spotify
+    prusa-slicer
   ];
 }
