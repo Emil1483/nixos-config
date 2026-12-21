@@ -51,10 +51,11 @@
   programs.firefox.enable = true;
   environment.systemPackages = with pkgs; [
     vim
-    git # required to work with this flake
+    git
     google-chrome
     claude-code
     vscode
     terminator
+    spotify
   ];
 }

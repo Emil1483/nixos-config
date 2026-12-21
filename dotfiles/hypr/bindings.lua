@@ -45,7 +45,7 @@ bind("SUPER + SHIFT + ALT + X",   webapp("https://x.com/compose/post"),    "X Po
 ----   MENUS     ----
 ---------------------
 
-bind("SUPER + SPACE",             exec("pkill wofi || wofi --show drun"),  "Launch apps")
+bind("SUPER + SPACE",             exec("kill $(pidof wofi) || wofi --show drun"), "Launch apps")
 bind("SUPER + ALT + SPACE",       exec(scripts .. "/menu.sh"),             "Omarchy menu")
 -- Copilot key (right of AltGr): it sends SUPER + SHIFT + F23, which is keycode 201.
 bind("SUPER + SHIFT + code:201",  exec(scripts .. "/menu.sh"),             "Omarchy menu (Copilot key)")

@@ -4,9 +4,16 @@
 {
   programs.hyprland.enable = true;
 
-  # Login screen: greetd + tuigreet, offering the installed Wayland sessions.
+  # Login: at boot greetd logs "e" straight into Hyprland (initial_session),
+  # and hyprland.lua starts hyprlock right away (HYPRLOCK_AT_START), so the
+  # boot password prompt is the themed lock screen. After logging out,
+  # tuigreet (default_session) is shown instead.
   services.greetd = {
     enable = true;
+    settings.initial_session = {
+      command = "env HYPRLOCK_AT_START=1 ${config.programs.hyprland.package}/bin/start-hyprland";
+      user = "e";
+    };
     settings.default_session = {
       command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
       user = "greeter";
@@ -16,6 +23,15 @@
   # Things GNOME used to provide implicitly.
   services.gnome.gnome-keyring.enable = true; # secrets for Chrome/VS Code
   security.pam.services.greetd.enableGnomeKeyring = true;
+
+  # Lock screen. Also installs its PAM service; without one hyprlock can't
+  # check passwords at all.
+  programs.hyprlock.enable = true;
+  # With autologin no password reaches PAM at login, so the login keyring
+  # starts locked; typing the password into hyprlock unlocks it, so Chrome and
+  # VS Code never ask for it. Needs keyring password = login password.
+  security.pam.services.hyprlock.enableGnomeKeyring = true;
+
   services.gvfs.enable = true; # trash, mounting in file managers
   services.udisks2.enable = true;
   programs.dconf.enable = true;
@@ -40,7 +56,6 @@
     nautilus # file manager (SUPER+SHIFT+F)
     wayle # top bar with Wi-Fi/Bluetooth/sound/battery menus, notifications, OSD
     swaybg # background (set by the theme, see background.sh)
-    hyprlock # lock screen
     hypridle # idle daemon
     hyprpolkitagent # polkit auth prompts
     wl-clipboard
@@ -58,6 +73,7 @@
     hyprsunset # nightlight (SUPER+CTRL+N)
     wf-recorder # screen recording (ALT+PRINT)
     btop # activity monitor (SUPER+SHIFT+T)
-    imagemagick # theme picker previews (theme-preview.sh)
+    imagemagick # theme picker cards and decks (theme-preview.sh, theme-menu.sh)
+    imv # theme picker viewer (theme-menu.sh)
   ];
 }

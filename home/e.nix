@@ -27,6 +27,9 @@ in
     "wofi/style.css".source = themed "wofi.css";
     "terminator/config".source = themed "terminator.config";
     "btop/themes/current.theme".source = themed "btop.theme";
+    # Light/dark GTK3 theme follows the theme (replaces the file the gtk
+    # module below would write; cursor settings are carried over).
+    "gtk-3.0/settings.ini".source = lib.mkForce (themed "gtk3-settings.ini");
   };
 
   # Wallpapers that ship with Omarchy's themes (pinned flake input), read by
@@ -50,7 +53,8 @@ in
     };
   };
 
-  # Dark GTK apps (file manager, file pickers, Terminator menus).
+  # GTK theme (Adwaita / Adwaita-dark). Which one is picked follows the
+  # theme: theme-set.sh writes gtk-3.0/settings.ini and the dconf keys.
   gtk = {
     enable = true;
     theme = {
@@ -58,7 +62,8 @@ in
       package = pkgs.gnome-themes-extra;
     };
   };
-  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+  # Light/dark preference (color-scheme, read by Chrome through the desktop
+  # portal) follows the theme: theme-set.sh writes it on every theme change.
 
   # Normal arrow cursor everywhere (instead of Hyprland's fallback cursor).
   home.pointerCursor = {

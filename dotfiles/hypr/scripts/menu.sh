@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SUPER + ALT + SPACE: main menu. SUPER + ESCAPE: "menu.sh system".
 # Icons are Nerd Font glyphs, written as \u escapes.
-pkill wofi && exit 0
+p=$(pidof wofi) && { kill $p; exit 0; }  # pidof is ~10x faster than pkill
 d="$HOME/.config/hypr/scripts"
 pick() { local p=$1; shift; printf '%s\n' "$@" | wofi --dmenu -i -p "$p" --width 360 --height 330; }
 

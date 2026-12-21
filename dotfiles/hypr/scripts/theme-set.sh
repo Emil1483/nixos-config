@@ -14,7 +14,7 @@ reload=1
 root="$HOME/.config/omarchy"
 out="$root/current"
 name="${1:-$(cat "$out/name" 2>/dev/null || echo tokyo-night)}"
-colors="$root/themes/$name/colors"
+colors=$("$(dirname "$0")/theme-colors.sh" "$name" 2>/dev/null || true)
 if [ ! -f "$colors" ]; then
   echo "unknown theme: $name" >&2
   [ $reload = 1 ] && notify-send "Unknown theme: $name"
@@ -41,6 +41,19 @@ mix() { # mix #rrggbb #rrggbb percent-of-second
 }
 c[elevated]=$(mix "${c[surface]}" "${c[muted]}" 30)
 
+# Light or dark, for apps that follow the desktop's preference (Chrome via
+# the desktop portal, GTK/libadwaita apps). Themes converted from Omarchy say
+# so; for the others, decide by how bright the background is.
+mode=${c[mode]:-}
+if [ -z "$mode" ]; then
+  b=${c[bg]#\#}
+  lum=$(( (299 * 16#${b:0:2} + 587 * 16#${b:2:2} + 114 * 16#${b:4:2}) / 1000 ))
+  mode=dark; [ $lum -gt 128 ] && mode=light
+fi
+c[mode]=$mode
+# GTK3 theme for gtk-3.0/settings.ini (dconf gets the same in the reload step)
+c[gtk_theme]=Adwaita-dark c[prefer_dark]=1
+[ "$mode" = light ] && c[gtk_theme]=Adwaita c[prefer_dark]=0
 mkdir -p "$out"
 for tpl in "$root"/templates/*; do
   s=$(<"$tpl")
@@ -59,11 +72,23 @@ if [ "$name" != "$(cat "$out/background-theme" 2>/dev/null)" ]; then
   printf '%s\n' "$name" > "$out/background-theme"
 fi
 
+printf '%s\n' "${c[mode]}" > "$out/mode"
+if command -v dconf >/dev/null; then
+  dconf write /org/gnome/desktop/interface/color-scheme "'prefer-${c[mode]}'" 2>/dev/null || true
+  dconf write /org/gnome/desktop/interface/gtk-theme "'${c[gtk_theme]}'" 2>/dev/null || true
+fi
+
 [ $reload = 1 ] || exit 0
 "$HOME/.config/hypr/scripts/background.sh" apply
 # Wayle reloads when its config changes; touch it so the new colors
 # (an imported file) are picked up.
 touch "$HOME/.config/wayle/config.toml" 2>/dev/null || true
 hyprctl reload >/dev/null 2>&1 || true    # border colors
-[ $# -gt 0 ] && notify-send -t 2000 "Theme: ${c[name]:-$name}" "Open terminals pick it up when reopened."
+# Terminator runs as one process serving every window, so it never rereads
+# its config on its own; its DBus reload_configuration recolors all open
+# terminals (and new windows) right away.
+for bus in $(busctl --user list --no-legend 2>/dev/null | awk '$1 ~ /^net\.tenshu\.Terminator2/ {print $1}'); do
+  busctl --user call "$bus" /net/tenshu/Terminator2 "$bus" reload_configuration >/dev/null 2>&1 || true
+done
+[ $# -gt 0 ] && notify-send -t 2000 "Theme: ${c[name]:-$name}"
 exit 0

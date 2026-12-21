@@ -14,23 +14,14 @@
     efiSupport = true;
     device = "nodev"; # EFI only, don't write to an MBR
 
-    # Windows Boot Manager lives on the same ESP (nvme0n1p1, UUID 4004-F537).
-    # Chainload it explicitly instead of relying on os-prober.
-    extraEntries = ''
-      menuentry "Windows" --class windows {
-        insmod part_gpt
-        insmod fat
-        insmod chain
-        search --no-floppy --fs-uuid --set=root 4004-F537
-        chainloader /EFI/Microsoft/Boot/bootmgfw.efi
-      }
-    '';
+    # Detect Windows (and any other OSes) automatically at rebuild time.
+    useOSProber = true;
 
     minegrub-theme = {
       enable = true;
       splash = "100% Flakes!";
       background = "background_options/1.8  - [Classic Minecraft].png";
-      # Entries in the menu: "NixOS", "NixOS - All configurations", "Windows",
+      # Entries in the menu: "NixOS", "NixOS - All configurations", Windows (os-prober),
       # "UEFI Firmware Settings". Change this if the bottom bar overlaps the buttons.
       boot-options-count = 4;
     };

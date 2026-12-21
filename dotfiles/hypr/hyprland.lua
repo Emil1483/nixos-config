@@ -50,6 +50,11 @@ local menu        = "wofi --show drun"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
+    -- Boot autologin (greetd initial_session) sets this: lock first, so the
+    -- boot password prompt is hyprlock (hyprlock.conf); it also unlocks the keyring.
+    if os.getenv("HYPRLOCK_AT_START") == "1" then
+        hl.exec_cmd("hyprlock --immediate-render --no-fade-in")
+    end
     hl.exec_cmd("~/.config/hypr/scripts/theme-set.sh") -- theme files + background (SUPER + CTRL + SHIFT + SPACE)
     hl.exec_cmd("wayle shell")                     -- top bar + notifications (SUPER + SHIFT + SPACE toggles bar)
     hl.exec_cmd("hypridle")                        -- idle lock (SUPER + CTRL + I toggles)
@@ -320,6 +325,13 @@ hl.window_rule({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
+-- Wofi menus (app launcher, Copilot/Omarchy menu, system menu) open and close instantly.
+hl.layer_rule({
+    name    = "no-anim-wofi",
+    match   = { namespace = "^wofi$" },
+    no_anim = true,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
@@ -335,6 +347,15 @@ hl.window_rule({
     match  = { class = "^terminator$", title = "^Activity$" },
     float  = true,
     size   = "875 600",
+    center = true,
+})
+
+-- Theme picker (scripts/theme-menu.sh): a floating, centered deck of cards.
+hl.window_rule({
+    name   = "float-theme-picker",
+    match  = { title = "^Theme picker$" },
+    float  = true,
+    size   = "1600 760",
     center = true,
 })
 
