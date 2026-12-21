@@ -1,0 +1,29 @@
+[bar]
+scale = 0.75
+background-opacity = 85
+
+[[bar.layout]]
+monitor = "*"
+show = true
+left = [
+    "hyprland-workspaces",
+    "cpu",
+    "ram",
+    "media",
+]
+center = ["clock"]
+right = [
+    "bluetooth",
+    "network",
+    "microphone",
+    "volume",
+    "battery",
+]
+
+[modules.clock]
+format = "%a %b %d %H:%M"
+icon-show = false
+
+[modules.weather]
+location = "Trondheim"
+time-format = "24h"
