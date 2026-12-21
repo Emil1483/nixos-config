@@ -45,14 +45,14 @@ bind("SUPER + SHIFT + ALT + X",   webapp("https://x.com/compose/post"),    "X Po
 ----   MENUS     ----
 ---------------------
 
-bind("SUPER + SPACE",             exec("kill $(pidof wofi) || wofi --show drun"), "Launch apps")
+bind("SUPER + SPACE",             exec("kill $(pidof rofi) || rofi -show drun"), "Launch apps")
 bind("SUPER + ALT + SPACE",       exec(scripts .. "/menu.sh"),             "Omarchy menu")
 -- Copilot key (right of AltGr): it sends SUPER + SHIFT + F23, which is keycode 201.
 bind("SUPER + SHIFT + code:201",  exec(scripts .. "/menu.sh"),             "Omarchy menu (Copilot key)")
 bind("SUPER + ESCAPE",            exec(scripts .. "/menu.sh system"),      "System menu")
 bind("XF86PowerOff",              exec(scripts .. "/menu.sh system"),      "Power menu", { locked = true })
 bind("SUPER + K",                 exec(scripts .. "/keybindings.sh"),      "Show keybindings")
-bind("SUPER + CTRL + E",          exec("wofi-emoji"),                      "Emoji picker")
+bind("SUPER + CTRL + E",          exec("rofi -show emoji -modi emoji"),    "Emoji picker")
 bind("SUPER + CTRL + SHIFT + SPACE", exec(scripts .. "/theme-menu.sh"),    "Theme menu")
 bind("SUPER + CTRL + SPACE",      exec(scripts .. "/background.sh next"),  "Next background")
 
@@ -63,7 +63,7 @@ bind("SUPER + CTRL + SPACE",      exec(scripts .. "/background.sh next"),  "Next
 bind("SUPER + C",                 hl.dsp.send_shortcut({ mods = "CTRL",  key = "Insert" }), "Universal copy")
 bind("SUPER + V",                 hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert" }), "Universal paste")
 bind("SUPER + X",                 hl.dsp.send_shortcut({ mods = "CTRL",  key = "X" }),      "Universal cut")
-bind("SUPER + CTRL + V",          exec("cliphist list | wofi --dmenu -p Clipboard | cliphist decode | wl-copy"), "Clipboard manager")
+bind("SUPER + CTRL + V",          exec("cliphist list | rofi -dmenu -p Clipboard -display-columns 2 | cliphist decode | wl-copy"), "Clipboard manager")
 
 ---------------------
 ----   WINDOWS   ----

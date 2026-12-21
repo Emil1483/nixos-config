@@ -23,8 +23,7 @@ in
     "omarchy".source = link "omarchy"; # themes/, templates/, current/
 
     # Theme-dependent app configs: switch along with the theme.
-    "wofi/config".source = link "wofi/config";
-    "wofi/style.css".source = themed "wofi.css";
+    "rofi/config.rasi".source = link "rofi/config.rasi";
     "terminator/config".source = themed "terminator.config";
     "btop/themes/current.theme".source = themed "btop.theme";
     # Light/dark GTK3 theme follows the theme (replaces the file the gtk

@@ -5,7 +5,7 @@
 # sides underneath it, smaller and dimmer the further away they are.
 #   ← / → (or h / l)  browse      Enter  apply      Esc / q  close
 #
-# wofi can't overlap entries, so every "deck" (one per selected theme) is
+# A menu can't overlap entries, so every "deck" (one per selected theme) is
 # pre-rendered to an image and flipped through in imv. Cards and decks are
 # cached in omarchy/current/picker/ and only redrawn when a theme changes.
 pidfile="${XDG_RUNTIME_DIR:-/tmp}/theme-menu.pid"

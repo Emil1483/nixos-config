@@ -52,7 +52,8 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   environment.systemPackages = with pkgs; [
-    wofi # launcher and menus (SUPER+SPACE, SUPER+K, ...)
+    # launcher and menus (SUPER+SPACE, SUPER+K, ...), with emoji picker (SUPER+CTRL+E)
+    (rofi.override { plugins = [ rofi-emoji ]; })
     nautilus # file manager (SUPER+SHIFT+F)
     wayle # top bar with Wi-Fi/Bluetooth/sound/battery menus, notifications, OSD
     swaybg # background (set by the theme, see background.sh)
@@ -68,7 +69,6 @@
     libnotify # notify-send
     playerctl # media keys
     cliphist # clipboard history (SUPER+CTRL+V)
-    wofi-emoji # emoji picker (SUPER+CTRL+E)
     hyprpicker # color picker (SUPER+PRINT)
     hyprsunset # nightlight (SUPER+CTRL+N)
     wf-recorder # screen recording (ALT+PRINT)

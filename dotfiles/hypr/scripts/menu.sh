@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # SUPER + ALT + SPACE: main menu. SUPER + ESCAPE: "menu.sh system".
 # Icons are Nerd Font glyphs, written as \u escapes.
-p=$(pidof wofi) && { kill $p; exit 0; }  # pidof is ~10x faster than pkill
+p=$(pidof rofi) && { kill $p; exit 0; }  # pidof is ~10x faster than pkill
 d="$HOME/.config/hypr/scripts"
-pick() { local p=$1; shift; printf '%s\n' "$@" | wofi --dmenu -i -p "$p" --width 360 --height 330; }
+pick() { local p=$1; shift; printf '%s\n' "$@" | rofi -dmenu -i -p "$p" -theme-str "window { width: 360px; } listview { lines: $#; }"; }
 
 system_menu() {
   case $(pick System \
@@ -22,9 +22,9 @@ system_menu() {
 case $(pick Go \
     $'\U000f003b  Apps' $'  Keybindings' $'  Clipboard' \
     $'  Capture' $'\U0000f53f  Theme' $'\U000f0521  Toggle' $'  System') in
-  *Apps)        wofi --show drun ;;
+  *Apps)        rofi -show drun ;;
   *Keybindings) "$d/keybindings.sh" ;;
-  *Clipboard)   cliphist list | wofi --dmenu -p Clipboard | cliphist decode | wl-copy ;;
+  *Clipboard)   cliphist list | rofi -dmenu -p Clipboard -display-columns 2 | cliphist decode | wl-copy ;;
   *Capture)
     case $(pick Capture \
         $'\U000f0a6d  Screenshot region' $'  Screenshot window' \

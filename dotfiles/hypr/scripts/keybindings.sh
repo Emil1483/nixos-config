@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SUPER + K: list every described keybinding in a searchable menu.
-p=$(pidof wofi) && { kill $p; exit 0; }  # pidof is ~10x faster than pkill
+p=$(pidof rofi) && { kill $p; exit 0; }  # pidof is ~10x faster than pkill
 hyprctl binds -j | jq -r '
   def bit($b): (((.modmask / $b) | floor) % 2) == 1;
   .[] | select(.description != "")
@@ -12,4 +12,4 @@ hyprctl binds -j | jq -r '
      | join(" + ")) as $keys
   | "\($keys)\t\(.description)"' \
   | column -t -s $'\t' \
-  | wofi --dmenu -i -p "Keybindings" --width 900 --height 650 >/dev/null
+  | rofi -dmenu -i -p Keybindings -theme-str "window { width: 900px; } listview { lines: 18; }" >/dev/null

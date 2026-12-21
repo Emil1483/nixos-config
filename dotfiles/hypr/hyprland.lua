@@ -37,7 +37,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal = "terminator"
 local fileManager = "nautilus"
-local menu        = "wofi --show drun"
+local menu        = "rofi -show drun"
 
 
 -------------------
@@ -325,10 +325,10 @@ hl.window_rule({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
--- Wofi menus (app launcher, Copilot/Omarchy menu, system menu) open and close instantly.
+-- Rofi menus (app launcher, Copilot/Omarchy menu, system menu) open and close instantly.
 hl.layer_rule({
-    name    = "no-anim-wofi",
-    match   = { namespace = "^wofi$" },
+    name    = "no-anim-rofi",
+    match   = { namespace = "^rofi$" },
     no_anim = true,
 })
 
