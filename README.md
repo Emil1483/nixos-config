@@ -15,7 +15,7 @@ dotfiles/               # app configs, linked into ~/.config by home/e.nix
 
 `~/.config/hypr` and `~/.config/wayle/config.toml` are live links to `dotfiles/`, so edits
 there apply immediately (Hyprland reloads on save) — no rebuild needed. Only
-adding a *new* linked folder to `home/e.nix` needs a rebuild. This assumes the
+adding a _new_ linked folder to `home/e.nix` needs a rebuild. This assumes the
 repo is checked out at `~/nixos-config`.
 
 Press SUPER + K in Hyprland to see all keybindings.
@@ -42,6 +42,24 @@ sudo nixos-rebuild switch --flake ~/nixos-config#laptop
 (Once the hostname matches the host name, `sudo nixos-rebuild switch --flake ~/nixos-config` is enough.)
 
 Note: flakes only see files tracked by git — `git add` new files before rebuilding.
+
+## Restore after a reinstall
+
+1. Install NixOS from the ISO, creating user `e` (home must be `/home/e`).
+2. Clone the repo to exactly `~/nixos-config` (the dotfile links in `home/e.nix` assume that path):
+   ```sh
+   nix-shell -p git
+   git clone https://github.com/Emil1483/nixos-config.git ~/nixos-config
+   ```
+3. Copy in the new hardware config — the reinstall gives the partitions new UUIDs,
+   so the committed one won't boot:
+   ```sh
+   cp /etc/nixos/hardware-configuration.nix ~/nixos-config/hosts/laptop/
+   ```
+4. Rebuild, then reboot:
+   ```sh
+   sudo nixos-rebuild switch --flake ~/nixos-config#laptop
+   ```
 
 ## Update packages
 
