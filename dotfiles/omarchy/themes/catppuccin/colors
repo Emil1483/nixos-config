@@ -1,0 +1,14 @@
+name=Catppuccin
+bg=#1e1e2e
+surface=#313244
+muted=#6c7086
+fg=#cdd6f4
+fg_bright=#cdd6f4
+accent=#89b4fa
+red=#f38ba8
+green=#a6e3a1
+yellow=#f9e2af
+orange=#fab387
+magenta=#cba6f7
+cyan=#94e2d5
+palette=#45475a:#f38ba8:#a6e3a1:#f9e2af:#89b4fa:#f5c2e7:#94e2d5:#bac2de:#585b70:#f38ba8:#a6e3a1:#f9e2af:#89b4fa:#f5c2e7:#94e2d5:#a6adc8

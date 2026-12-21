@@ -20,18 +20,26 @@
   services.udisks2.enable = true;
   programs.dconf.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ]; # file pickers
-  fonts.packages = with pkgs; [ noto-fonts noto-fonts-color-emoji nerd-fonts.jetbrains-mono ];
+  fonts.packages = with pkgs; [
+    noto-fonts
+    noto-fonts-color-emoji
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.caskaydia-mono # top bar font and icons
+  ];
+
+  # Used by the top bar (Wayle): battery, power profile and Bluetooth menus.
+  services.upower.enable = true;
+  services.power-profiles-daemon.enable = true;
+  hardware.bluetooth.enable = true;
 
   # Run Electron/Chromium apps (VS Code, Chrome) natively on Wayland.
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   environment.systemPackages = with pkgs; [
-    kitty # terminal used by Hyprland's default config (SUPER+Q)
-    wofi # launcher used by the default config (SUPER+R)
-    nautilus # file manager (SUPER+E once configured)
-    waybar # status bar
-    mako # notifications
-    hyprpaper # wallpaper
+    wofi # launcher and menus (SUPER+SPACE, SUPER+K, ...)
+    nautilus # file manager (SUPER+SHIFT+F)
+    wayle # top bar with Wi-Fi/Bluetooth/sound/battery menus, notifications, OSD
+    swaybg # background (set by the theme, see background.sh)
     hyprlock # lock screen
     hypridle # idle daemon
     hyprpolkitagent # polkit auth prompts
@@ -39,7 +47,17 @@
     grim # screenshots
     slurp # region selection for screenshots
     brightnessctl
-    pavucontrol
-    networkmanagerapplet
+
+    # Used by the Omarchy-style keybindings in ~/.config/hypr
+    jq # keybindings menu (SUPER+K), screenshots
+    libnotify # notify-send
+    playerctl # media keys
+    cliphist # clipboard history (SUPER+CTRL+V)
+    wofi-emoji # emoji picker (SUPER+CTRL+E)
+    hyprpicker # color picker (SUPER+PRINT)
+    hyprsunset # nightlight (SUPER+CTRL+N)
+    wf-recorder # screen recording (ALT+PRINT)
+    btop # activity monitor (SUPER+SHIFT+T)
+    imagemagick # theme picker previews (theme-preview.sh)
   ];
 }

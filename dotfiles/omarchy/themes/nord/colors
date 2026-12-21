@@ -1,0 +1,14 @@
+name=Nord
+bg=#2e3440
+surface=#3b4252
+muted=#616e88
+fg=#d8dee9
+fg_bright=#eceff4
+accent=#88c0d0
+red=#bf616a
+green=#a3be8c
+yellow=#ebcb8b
+orange=#d08770
+magenta=#b48ead
+cyan=#8fbcbb
+palette=#3b4252:#bf616a:#a3be8c:#ebcb8b:#81a1c1:#b48ead:#88c0d0:#e5e9f0:#4c566a:#bf616a:#a3be8c:#ebcb8b:#81a1c1:#b48ead:#8fbcbb:#eceff4

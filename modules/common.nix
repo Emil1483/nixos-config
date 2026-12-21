@@ -5,6 +5,7 @@
   imports = [
     ./desktop-hyprland.nix
     ./boot-minegrub.nix
+    ./home-manager.nix
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -13,7 +14,8 @@
   # Boot (bootloader is in boot-minegrub.nix)
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # Networking
+  # Networking: NetworkManager. Pick Wi-Fi from the network icon in the top bar
+  # (Wayle), or run `nmtui` in a terminal.
   networking.networkmanager.enable = true;
 
   # Locale
@@ -42,7 +44,7 @@
   users.users."e" = {
     isNormalUser = true;
     description = "Emil Djupvik";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "wheel" "networkmanager" ];
   };
 
   # Programs

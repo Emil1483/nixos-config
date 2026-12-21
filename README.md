@@ -7,7 +7,31 @@ flake.nix               # entry point; lists every host
 modules/common.nix      # shared by all hosts
 modules/*.nix           # optional shared modules (imported from common or a host)
 hosts/<name>/           # per-machine config + hardware-configuration.nix
+home/<user>.nix         # home-manager config per user (applied by nixos-rebuild)
+dotfiles/               # app configs, linked into ~/.config by home/e.nix
+  hypr/                 #   Hyprland: hyprland.lua, bindings.lua (Omarchy keys), hypridle.conf, scripts/
+  wayle/config.toml     #   top bar (Wayle): defaults + theme colors
 ```
+
+`~/.config/hypr` and `~/.config/wayle/config.toml` are live links to `dotfiles/`, so edits
+there apply immediately (Hyprland reloads on save) — no rebuild needed. Only
+adding a *new* linked folder to `home/e.nix` needs a rebuild. This assumes the
+repo is checked out at `~/nixos-config`.
+
+Press SUPER + K in Hyprland to see all keybindings.
+
+## Themes (Omarchy-style)
+
+SUPER + CTRL + SHIFT + SPACE picks a theme; SUPER + CTRL + SPACE cycles backgrounds.
+
+- `dotfiles/omarchy/themes/<name>/colors` — a theme's palette. Copy a folder to add one.
+- `dotfiles/omarchy/themes/<name>/backgrounds/` — drop wallpapers here (otherwise a solid color).
+- `dotfiles/omarchy/templates/` — per-app files (bar colors, menus, Terminator,
+  btop, window borders) with `{{color}}` placeholders. `theme-set.sh` renders them into
+  `dotfiles/omarchy/current/` (git-ignored), which the app configs point at.
+
+Terminator's config is generated too: change settings in the template, not in
+Terminator's preferences dialog (those are overwritten on the next theme switch).
 
 ## Apply
 
