@@ -82,6 +82,28 @@
     docker
     ssh-copy-id
     mosquitto
-    python316
+
+    # Python packages must be bundled with the interpreter via withPackages;
+    # listing python3Packages.foo here on its own isn't visible to `python3`.
+    (python3.withPackages (p: with p; [
+      pip
+      ipython
+      numpy
+    ]))
+    uv
   ];
+
+  # Lets prebuilt binaries run on NixOS, e.g. pip/uv wheels with compiled code
+  # (numpy, pandas, torch, ...) and the Python builds uv downloads.
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib # libstdc++
+      zlib
+      openssl
+      libffi
+      glib
+      libGL
+    ];
+  };
 }
