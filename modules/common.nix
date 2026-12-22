@@ -68,5 +68,6 @@
     gh
     ansible
     docker
+    ssh-copy-id
   ];
 }
