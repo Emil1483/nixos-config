@@ -96,10 +96,10 @@ end
 bind("ALT + TAB",                 hl.dsp.window.cycle_next(),              "Cycle to next window")
 bind("ALT + SHIFT + TAB",         hl.dsp.window.cycle_next({ next = false }), "Cycle to previous window")
 
-bind("SUPER + minus",             hl.dsp.window.resize({ x = -100, y = 0,    relative = true }), "Shrink window width",  { repeating = true })
-bind("SUPER + equal",             hl.dsp.window.resize({ x = 100,  y = 0,    relative = true }), "Expand window width",  { repeating = true })
-bind("SUPER + SHIFT + minus",     hl.dsp.window.resize({ x = 0,    y = -100, relative = true }), "Shrink window height", { repeating = true })
-bind("SUPER + SHIFT + equal",     hl.dsp.window.resize({ x = 0,    y = 100,  relative = true }), "Expand window height", { repeating = true })
+bind("SUPER + plus",              hl.dsp.window.resize({ x = -100, y = 0,    relative = true }), "Shrink window width",  { repeating = true })
+bind("SUPER + backslash",         hl.dsp.window.resize({ x = 100,  y = 0,    relative = true }), "Expand window width",  { repeating = true })
+bind("SUPER + dead_diaeresis",    hl.dsp.window.resize({ x = 0,    y = -100, relative = true }), "Shrink window height", { repeating = true })
+bind("SUPER + apostrophe",        hl.dsp.window.resize({ x = 0,    y = 100,  relative = true }), "Expand window height", { repeating = true })
 
 bind("SUPER + mouse:272",         hl.dsp.window.drag(),                    "Move window",   { mouse = true })
 bind("SUPER + mouse:273",         hl.dsp.window.resize(),                  "Resize window", { mouse = true })
