@@ -47,6 +47,9 @@
     extraGroups = [ "wheel" "networkmanager" ];
   };
 
+  # Docker
+  virtualisation.docker.enable = true;
+
   # Programs
   programs.firefox.enable = true;
   environment.systemPackages = with pkgs; [
@@ -60,5 +63,6 @@
     prusa-slicer
     gh
     ansible
+    docker
   ];
 }
