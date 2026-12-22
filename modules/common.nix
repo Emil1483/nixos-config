@@ -44,11 +44,15 @@
   users.users."e" = {
     isNormalUser = true;
     description = "Emil Djupvik";
-    extraGroups = [ "wheel" "networkmanager" ];
+    extraGroups = [ "wheel" "networkmanager" "docker" ];
   };
 
   # Docker
   virtualisation.docker.enable = true;
+
+  # Enable direnv so nix shells are loaded automatically
+  programs.direnv.enable = true;
+  programs.direnv.nix-direnv.enable = true;
 
   # Programs
   programs.firefox.enable = true;
