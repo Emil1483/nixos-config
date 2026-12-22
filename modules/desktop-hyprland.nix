@@ -46,6 +46,7 @@
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
     nerd-fonts.caskaydia-mono # top bar font and icons
+    fira-code
   ];
 
   # Used by the top bar (Wayle): battery, power profile and Bluetooth menus.

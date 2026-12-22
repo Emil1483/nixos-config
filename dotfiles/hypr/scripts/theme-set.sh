@@ -61,7 +61,45 @@ for tpl in "$root"/templates/*; do
     s=${s//"{{${k}_hex}}"/${c[$k]#\#}}
     s=${s//"{{$k}}"/${c[$k]}}
   done
-  printf '%s\n' "$s" > "$out/.tmp" && mv "$out/.tmp" "$out/$(basename "$tpl")"
+  printf '%s\n' "$s" > "$out/.tmp"
+  dest="$out/$(basename "$tpl")"
+  # Terminator saves its Preferences window into this same file. Keep
+  # those changes: only the keys the template fills from the theme (the
+  # colors) are replaced, in every profile; everything else stays as
+  # Terminator left it. Delete the file to start over from the template.
+  if [ "$(basename "$tpl")" = terminator.config ] && [ -s "$dest" ]; then
+    awk '
+      FNR == 1 { f++ }
+      # template: keys whose value comes from the theme
+      f == 1 { if ($0 ~ /^[ \t]*[a-z_]+[ \t]*=.*\{\{/) theme[$1] = 1; next }
+      # rendered template: their values for this theme
+      f == 2 {
+        if ($0 ~ /^[ \t]*[a-z_]+[ \t]*=/ && ($1 in theme)) {
+          k = $1; sub(/^[^=]*=[ \t]*/, ""); val[k] = $0
+        }
+        next
+      }
+      # current file: swap in the new values, add any that are missing
+      /^[ \t]*\[/ {
+        flush()
+        h = $0; gsub(/[ \t]/, "", h); d = match(h, /[^[]/) - 1
+        if (d == 1) top = h
+        inprof = (top == "[profiles]" && d == 2)
+        print; next
+      }
+      inprof && /^[ \t]*[a-z_]+[ \t]*=/ && ($1 in val) {
+        match($0, /^[ \t]*/); print substr($0, 1, RLENGTH) $1 " = " val[$1]
+        seen[$1] = 1; next
+      }
+      { print }
+      function flush(  k) {
+        if (inprof) for (k in val) if (!(k in seen)) print "    " k " = " val[k]
+        split("", seen)
+      }
+      END { flush() }
+    ' "$tpl" "$out/.tmp" "$dest" > "$out/.tmp2" && mv "$out/.tmp2" "$out/.tmp"
+  fi
+  mv "$out/.tmp" "$dest"
 done
 printf '%s\n' "$name" > "$out/name"
 printf '%s\n' "${c[bg]}" > "$out/bg-color"
