@@ -50,10 +50,15 @@ local menu        = "rofi -show drun"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
+    -- Finish starting the keyring daemon that PAM (greetd) launched. GNOME does
+    -- this from /etc/xdg/autostart, which Hyprland doesn't run; without it the
+    -- daemon can't take the login password from hyprlock and Chrome prompts.
+    hl.exec_cmd("gnome-keyring-daemon --start --components=secrets,pkcs11")
     -- Boot autologin (greetd initial_session) sets this: lock first, so the
-    -- boot password prompt is hyprlock (hyprlock.conf); it also unlocks the keyring.
+    -- boot password prompt is hyprlock (hyprlock-boot.conf: password only, no
+    -- fingerprint); the password also unlocks the keyring.
     if os.getenv("HYPRLOCK_AT_START") == "1" then
-        hl.exec_cmd("hyprlock --immediate-render --no-fade-in")
+        hl.exec_cmd("hyprlock --immediate-render --no-fade-in -c ~/.config/hypr/hyprlock-boot.conf")
     end
     hl.exec_cmd("~/.config/hypr/scripts/theme-set.sh") -- theme files + background (SUPER + CTRL + SHIFT + SPACE)
     hl.exec_cmd("wayle shell")                     -- top bar + notifications (SUPER + SHIFT + SPACE toggles bar)
