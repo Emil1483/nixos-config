@@ -1,5 +1,5 @@
 # Hyprland (Wayland compositor) desktop.
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   programs.hyprland.enable = true;
@@ -31,6 +31,11 @@
   # starts locked; typing the password into hyprlock unlocks it, so Chrome and
   # VS Code never ask for it. Needs keyring password = login password.
   security.pam.services.hyprlock.enableGnomeKeyring = true;
+  # Per-host hyprlock additions, sourced at the end of dotfiles/hypr/hyprlock.conf
+  # (that folder is shared by all hosts). Hosts override it, e.g. the laptop's
+  # fingerprint auth in hosts/laptop/fingerprint.
+  home-manager.users."e".xdg.configFile."hypr-host/hyprlock.conf".text =
+    lib.mkDefault "# No per-host hyprlock settings on this host.\n";
 
   services.gvfs.enable = true; # trash, mounting in file managers
   services.udisks2.enable = true;

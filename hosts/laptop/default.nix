@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./fingerprint
   ];
 
   # The NixOS release first installed on THIS machine. Never change it
