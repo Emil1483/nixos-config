@@ -54,6 +54,18 @@
   programs.direnv.enable = true;
   programs.direnv.nix-direnv.enable = true;
 
+  # Mosquitto MQTT broker
+  services.mosquitto = {
+    enable = true;
+    listeners = [{
+      address = "127.0.0.1";
+      port = 1883;
+      acl = [ "pattern readwrite #" ];
+      omitPasswordAuth = true;
+      settings.allow_anonymous = true;
+    }];
+  };
+
   # Programs
   programs.firefox.enable = true;
   environment.systemPackages = with pkgs; [
@@ -69,5 +81,7 @@
     ansible
     docker
     ssh-copy-id
+    mosquitto
+    python316
   ];
 }
