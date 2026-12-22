@@ -58,5 +58,7 @@
     terminator
     spotify
     prusa-slicer
+    gh
+    ansible
   ];
 }
